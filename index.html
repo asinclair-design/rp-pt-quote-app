@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RP Group — PT Build Quoting (Interiors + Exteriors)</title>
+
+  <!-- Distinctive, industrial typography (avoid generic defaults) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..125,200..800&family=IBM+Plex+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#05070b;
+      --bg1:#070a10;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.085);
+      --line:rgba(255,255,255,.12);
+      --line2:rgba(255,255,255,.18);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.66);
+      --faint:rgba(255,255,255,.48);
+
+      --a:#8dff7a; /* acid green */
+      --b:#59d7ff; /* cyan */
+      --c:#ffcf6b; /* amber */
+      --danger:#ff6f86;
+
+      --sans:"Archivo", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --r12:12px;
+      --r16:16px;
+      --r22:22px;
+      --shadow: 0 30px 90px rgba(0,0,0,.62);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height: 100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:var(--sans);
+      background:
+        radial-gradient(1100px 600px at 18% 10%, rgba(89,215,255,.16), transparent 55%),
+        radial-gradient(900px 600px at 82% 18%, rgba(141,255,122,.12), transparent 55%),
+        radial-gradient(900px 700px at 60% 95%, rgba(255,207,107,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+      overflow-x:hidden;
+    }
+
+    /* blueprint grid */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.55;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(1200px 900px at 50% 10%, rgba(0,0,0,1), rgba(0,0,0,.35) 55%, transparent 78%);
+    }
+
+    /* grain */
+    body:after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.10;
+      mix-blend-mode: overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='340' height='340' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ width:min(1220px, calc(100% - 40px)); margin:0 auto; }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(180deg, rgba(7,10,16,.78), rgba(7,10,16,.30));
+      border-bottom:1px solid rgba(255,255,255,.09);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:14px 0;
+    }
+
+    .brand{ display:flex; align-items:center; gap:12px; min-width: 240px; }
+    .mark{
+      width:40px; height:40px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(18px 18px at 28% 30%, rgba(141,255,122,.85), rgba(141,255,122,.18) 60%, transparent 70%),
+        radial-gradient(20px 20px at 70% 68%, rgba(89,215,255,.80), rgba(89,215,255,.18) 62%, transparent 72%),
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      box-shadow: 0 18px 55px rgba(0,0,0,.48);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 6px, transparent 6px 14px);
+      opacity:.08;
+      transform: rotate(12deg);
+    }
+
+    .brandTitle{
+      display:grid;
+      gap:2px;
+    }
+    .brandTitle .top{ font-weight:700; letter-spacing:.25px; }
+    .brandTitle .sub{ color:rgba(255,255,255,.58); font-size:12px; }
+
+    .navLinks{ display:flex; align-items:center; gap:10px; flex-wrap: wrap; justify-content: flex-end; }
+    .pillLink{
+      font-size:12px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid transparent;
+      transition: all .16s ease;
+    }
+    .pillLink:hover{ color:var(--text); border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.05); }
+
+    .cta{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(141,255,122,.35);
+      background: linear-gradient(180deg, rgba(141,255,122,.15), rgba(141,255,122,.06));
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:.25px;
+      white-space:nowrap;
+    }
+    .cta i{ width:8px; height:8px; border-radius:99px; background:var(--a); box-shadow: 0 0 0 6px rgba(141,255,122,.10); }
+
+    main{ padding: 20px 0 46px; }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 16px;
+      align-items: start;
+      margin-top: 12px;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.68);
+      font-size:12px;
+      text-transform: uppercase;
+      letter-spacing:.35px;
+    }
+    .kicker .dot{ width:7px; height:7px; border-radius:99px; background: var(--b); box-shadow: 0 0 0 6px rgba(89,215,255,.09); }
+
+    h1{
+      font-size: clamp(34px, 4.4vw, 58px);
+      line-height: 1.03;
+      margin: 14px 0 10px;
+      letter-spacing: -0.7px;
+      font-weight: 740;
+    }
+    h1 span{ color: var(--a); }
+
+    .lead{
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+      max-width: 70ch;
+      margin: 0 0 14px;
+    }
+
+    .metaRow{ display:flex; gap:10px; flex-wrap: wrap; margin-top: 14px; }
+    .meta{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: rgba(255,255,255,.74);
+      display:flex; gap:8px; align-items:center;
+    }
+    .meta b{ color: rgba(255,255,255,.92); }
+    .meta code{ font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.78); }
+
+    .panel{
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .panelHead{
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+    }
+
+    .panelHead strong{ font-family: var(--mono); font-weight: 600; font-size: 12px; letter-spacing:.4px; color: rgba(255,255,255,.85); }
+    .panelHead .hint{ color: rgba(255,255,255,.55); font-size: 12px; }
+
+    .panelBody{ padding: 16px; }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap: 14px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    .toolGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+      min-height: 140px;
+    }
+
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:
+        radial-gradient(340px 180px at 15% 20%, rgba(89,215,255,.14), transparent 55%),
+        radial-gradient(340px 220px at 86% 70%, rgba(141,255,122,.10), transparent 60%);
+      opacity: 1;
+      pointer-events:none;
+    }
+
+    .card > *{ position:relative; }
+
+    .card h3{ margin: 0 0 6px; font-size: 15px; letter-spacing: -0.2px; }
+    .card p{ margin: 0; color: var(--muted); line-height: 1.55; font-size: 13.8px; }
+
+    .controls{ display:flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      color: rgba(255,255,255,.90);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing:.2px;
+      cursor:pointer;
+      transition: transform .14s ease, background .14s ease, border-color .14s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); }
+    .btn.primary{ border-color: rgba(141,255,122,.35); background: linear-gradient(180deg, rgba(141,255,122,.16), rgba(141,255,122,.06)); }
+    .btn.danger{ border-color: rgba(255,111,134,.35); background: linear-gradient(180deg, rgba(255,111,134,.14), rgba(255,111,134,.06)); }
+
+    input, select{
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+    label{ display:grid; gap: 6px; margin-top: 10px; }
+    label span{ font-size: 12px; color: rgba(255,255,255,.62); }
+
+    .mono{ font-family: var(--mono); }
+
+    /* Car selector */
+    .carWrap{
+      position:relative;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      overflow:hidden;
+      min-height: 380px;
+    }
+
+    .carHud{
+      position:absolute;
+      left: 12px;
+      top: 12px;
+      right: 12px;
+      display:flex;
+      justify-content: space-between;
+      align-items:flex-start;
+      gap: 10px;
+      pointer-events:none;
+    }
+
+    .hudBox{
+      pointer-events:none;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      background: rgba(0,0,0,.24);
+      padding: 10px 10px;
+      max-width: 50%;
+    }
+
+    .hudBox .t{ font-size: 11px; color: rgba(255,255,255,.58); text-transform: uppercase; letter-spacing:.35px; }
+    .hudBox .v{ margin-top: 3px; font-size: 12px; color: rgba(255,255,255,.82); }
+
+    svg{ display:block; width:100%; height:auto; }
+
+    .hotspot{
+      cursor:pointer;
+      transition: transform .12s ease, opacity .12s ease;
+      transform-origin: center;
+      filter: drop-shadow(0 14px 28px rgba(0,0,0,.5));
+    }
+    .hotspot:hover{ transform: scale(1.03); }
+
+    .hotspot .pulse{
+      animation: pulse 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes pulse{
+      0%,100%{ opacity: .35; transform: scale(1); }
+      50%{ opacity: .70; transform: scale(1.12); }
+    }
+
+    /* Cart */
+    .cart{ position:sticky; top: 84px; }
+    .cartList{ display:grid; gap: 10px; }
+
+    .item{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .itemTop{ display:flex; justify-content: space-between; gap: 10px; align-items:flex-start; }
+    .itemTop b{ font-size: 13px; }
+    .itemTop small{ color: rgba(255,255,255,.58); font-family: var(--mono); font-size: 11px; }
+
+    .itemMeta{ margin-top: 8px; display:flex; gap: 8px; flex-wrap: wrap; }
+    .tag{
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.74);
+    }
+
+    .qtyRow{ display:flex; gap: 8px; align-items:center; margin-top: 10px; }
+    .qtyRow input{ width: 86px; }
+
+    .total{
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255,255,255,.18);
+      display:grid;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,.78);
+    }
+    .total .line{ display:flex; justify-content: space-between; gap: 10px; }
+    .total .grand{ color: rgba(255,255,255,.92); font-weight: 780; font-size: 15px; }
+
+    .note{
+      margin-top: 10px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .sectionTitle{
+      display:flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+    .sectionTitle h2{ margin:0; font-size: 18px; letter-spacing: -0.2px; }
+    .sectionTitle p{ margin:0; color: var(--muted); font-size: 13px; max-width: 80ch; }
+
+    .catalog{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .group{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      overflow:hidden;
+    }
+    .groupHead{
+      padding: 12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+    }
+    .groupHead b{ letter-spacing: .2px; }
+    .groupHead span{ color: rgba(255,255,255,.60); font-size: 12px; font-family: var(--mono); }
+
+    .rows{ display:grid; gap: 10px; padding: 12px; }
+    .row{
+      display:grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      align-items:center;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+
+    .row .name{ font-weight: 720; letter-spacing:-0.1px; }
+    .row .sub{ color: rgba(255,255,255,.58); font-size: 12px; margin-top: 2px; }
+    .row .price{ font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,.78); }
+
+    .row .add{ justify-self:end; }
+
+    .small{ font-size: 12px; color: rgba(255,255,255,.60); }
+
+    footer{
+      margin-top: 22px;
+      padding: 18px 0 34px;
+      color: rgba(255,255,255,.55);
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+    .foot{ display:flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* reveal */
+    [data-reveal]{ opacity:0; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
+    [data-reveal].in{ opacity:1; transform: translateY(0); }
+
+    @media (max-width: 1060px){
+      .split{ grid-template-columns: 1fr; }
+      .cart{ position: static; }
+      .hero{ grid-template-columns: 1fr; }
+      .toolGrid{ grid-template-columns: 1fr; }
+      .row{ grid-template-columns: 1.6fr 1fr 1fr auto; }
+      .row .hideMd{ display:none; }
+    }
+
+    @media (max-width: 640px){
+      .row{ grid-template-columns: 1.6fr 1fr auto; }
+      .row .hideSm{ display:none; }
+      .navLinks .pillLink{ display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"></div>
+          <div class="brandTitle">
+            <div class="top">RP Group <span style="color:rgba(255,255,255,.56); font-weight:600;">— PT Builds</span></div>
+            <div class="sub">Interiors + exteriors · slow build programs · Tier‑1 focus</div>
+          </div>
+        </div>
+        <nav class="navLinks" aria-label="Primary">
+          <a class="pillLink" href="#why">Why PT</a>
+          <a class="pillLink" href="#quote">Self-quote</a>
+          <a class="pillLink" href="#catalog">Product groups</a>
+          <a class="pillLink" href="#export">Export</a>
+          <a class="cta" href="#quote"><i></i> Build a quote</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-label="Hero">
+        <div data-reveal>
+          <div class="kicker"><span class="dot" aria-hidden="true"></span><span>PT build execution · controlled change · launch discipline</span></div>
+          <h1>Slow builds, fast learning. <span>PT</span> programs for interior + exterior launch parts.</h1>
+          <p class="lead">
+            We run <b>large PT build projects</b> where the real value is control: build events that don’t drift, traceable changes, and manufacturing‑grade deliverables that Tier‑1 teams can use to close risk before SOP.
+          </p>
+          <div class="metaRow">
+            <div class="meta"><b>Tier‑1 targeting</b> <span>· we speak program management</span></div>
+            <div class="meta"><b>Part families</b> <span>· interior + exterior</span></div>
+            <div class="meta"><b>Quote modes</b> <span>· <code>BOM upload</code> or <code>cart</code></span></div>
+          </div>
+        </div>
+
+        <div class="panel" data-reveal>
+          <div class="panelHead">
+            <strong>PT_QUOTE_TOOL v0.1</strong>
+            <div class="hint">click the car → add parts → see total</div>
+          </div>
+          <div class="panelBody">
+            <div class="toolGrid">
+              <div class="card">
+                <h3>1) Click-select parts</h3>
+                <p>Use the animated car graphic to add common groups (door, IP, console, bumper, trim). Then choose pricing mode: <span class="mono">SLA</span>, <span class="mono">Soft Tool</span>, <span class="mono">Moulded</span>.</p>
+              </div>
+              <div class="card">
+                <h3>2) Or upload a BOM</h3>
+                <p>Upload a CSV (or paste) with columns like: <span class="mono">part</span>, <span class="mono">group</span>, <span class="mono">process</span>, <span class="mono">qty</span>. We’ll map it to your catalog.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" data-reveal>
+        <div class="sectionTitle">
+          <h2>Why “slow build” customers are the best fit</h2>
+          <p>PT builds are about orchestration: tooling readiness, supplier inputs, build events, issue closure and re-build cadence.</p>
+        </div>
+        <div class="toolGrid">
+          <div class="card">
+            <h3>Program-scale change control</h3>
+            <p>We track deltas across parts/tools/assemblies so your DV/PV learning isn’t corrupted by unknown variation.</p>
+          </div>
+          <div class="card">
+            <h3>Launch-grade deliverables</h3>
+            <p>Build reports, CTQ measurement plans, issue lists, and evidence packs that slot into Tier‑1 APQP workflows.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quote" class="split" aria-label="Quoting tool">
+        <div>
+          <div class="panel" data-reveal>
+            <div class="panelHead">
+              <strong>CAR_SELECTOR</strong>
+              <div class="hint">hover + click a hotspot</div>
+            </div>
+            <div class="panelBody">
+              <div class="carWrap" aria-label="Clickable car diagram">
+                <div class="carHud" aria-hidden="true">
+                  <div class="hudBox">
+                    <div class="t">Selected hotspot</div>
+                    <div class="v" id="hudHotspot">—</div>
+                  </div>
+                  <div class="hudBox" style="text-align:right">
+                    <div class="t">Quote mode</div>
+                    <div class="v" id="hudMode">SLA prototype</div>
+                  </div>
+                </div>
+
+                <!-- Simplified "blueprint" car: stylized SVG with clickable hotspots.
+                     Replace with your own silhouette later; hotspots are grouped by id. -->
+                <svg viewBox="0 0 980 520" role="img" aria-label="Car blueprint selector">
+                  <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="rgba(255,255,255,.10)"/>
+                      <stop offset="1" stop-color="rgba(255,255,255,.03)"/>
+                    </linearGradient>
+                    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="rgba(89,215,255,.60)"/>
+                      <stop offset="1" stop-color="rgba(141,255,122,.65)"/>
+                    </linearGradient>
+                    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="6" result="b"/>
+                      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .35 0"/>
+                      <feMerge>
+                        <feMergeNode/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- chassis outline -->
+                  <g>
+                    <path d="M118 315 C150 250, 220 195, 318 180 L520 150 C620 140, 706 150, 772 184 C842 220, 890 270, 904 318 C912 346, 908 365, 892 382 C865 412, 830 424, 776 428 L235 428 C170 428, 126 412, 106 388 C94 372, 96 345, 118 315 Z" fill="url(#g)" stroke="rgba(255,255,255,.20)" stroke-width="2"/>
+
+                    <path d="M290 208 L450 190 C520 180, 600 186, 690 212" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-dasharray="6 8"/>
+
+                    <path d="M250 370 L820 370" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="10 10"/>
+
+                    <!-- wheels -->
+                    <g>
+                      <circle cx="290" cy="410" r="48" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.20)" stroke-width="2"/>
+                      <circle cx="290" cy="410" r="26" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+                      <circle cx="720" cy="410" r="48" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.20)" stroke-width="2"/>
+                      <circle cx="720" cy="410" r="26" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+                    </g>
+
+                    <!-- animated edge sweep -->
+                    <path d="M118 315 C150 250, 220 195, 318 180 L520 150 C620 140, 706 150, 772 184 C842 220, 890 270, 904 318" fill="none" stroke="url(#edge)" stroke-width="3" stroke-linecap="round" opacity=".55">
+                      <animate attributeName="stroke-dasharray" values="0 1400; 240 1400; 0 1400" dur="5.2s" repeatCount="indefinite"/>
+                    </path>
+                  </g>
+
+                  <!-- Hotspots: you can reposition these to match your preferred graphic -->
+                  <g class="hotspot" data-part="Instrument Panel" data-group="Interior" data-sku="IP-ASSY" transform="translate(0,0)">
+                    <circle class="pulse" cx="480" cy="250" r="42" fill="rgba(89,215,255,.16)" filter="url(#soft)"/>
+                    <circle cx="480" cy="250" r="16" fill="rgba(89,215,255,.85)" opacity=".85"/>
+                    <text x="480" y="287" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="rgba(255,255,255,.72)">IP</text>
+                  </g>
+
+                  <g class="hotspot" data-part="Center Console" data-group="Interior" data-sku="CC-ASSY">
+                    <circle class="pulse" cx="548" cy="310" r="42" fill="rgba(141,255,122,.14)" filter="url(#soft)"/>
+                    <circle cx="548" cy="310" r="16" fill="rgba(141,255,122,.88)" opacity=".85"/>
+                    <text x="548" y="347" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="rgba(255,255,255,.72)">CC</text>
+                  </g>
+
+                  <g class="hotspot" data-part="Door Trim Panel (LH/RH)" data-group="Interior" data-sku="DOOR-TRIM">
+                    <circle class="pulse" cx="350" cy="295" r="42" fill="rgba(255,207,107,.12)" filter="url(#soft)"/>
+                    <circle cx="350" cy="295" r="16" fill="rgba(255,207,107,.88)" opacity=".85"/>
+                    <text x="350" y="332" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="rgba(255,255,255,.72)">DR</text>
+                  </g>
+
+                  <g class="hotspot" data-part="Front Bumper" data-group="Exterior" data-sku="BUMPER-F">
+                    <circle class="pulse" cx="860" cy="330" r="42" fill="rgba(89,215,255,.14)" filter="url(#soft)"/>
+                    <circle cx="860" cy="330" r="16" fill="rgba(89,215,255,.85)" opacity=".85"/>
+                    <text x="860" y="367" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="rgba(255,255,255,.72)">FB</text>
+                  </g>
+
+                  <g class="hotspot" data-part="Exterior Trim / Garnish" data-group="Exterior" data-sku="GARNISH">
+                    <circle class="pulse" cx="650" cy="235" r="42" fill="rgba(141,255,122,.12)" filter="url(#soft)"/>
+                    <circle cx="650" cy="235" r="16" fill="rgba(141,255,122,.88)" opacity=".85"/>
+                    <text x="650" y="272" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="rgba(255,255,255,.72)">TR</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="controls" style="margin-top:12px;" aria-label="Quote mode controls">
+                <button class="btn" data-mode="SLA">SLA prototype</button>
+                <button class="btn" data-mode="SOFT_TOOL">Soft / prototype injection mould</button>
+                <button class="btn" data-mode="MOULDED">Injection moulded parts</button>
+              </div>
+
+              <div class="panel" style="margin-top: 12px;" id="bomPanel">
+                <div class="panelHead">
+                  <strong>BOM_UPLOAD</strong>
+                  <div class="hint">CSV → items</div>
+                </div>
+                <div class="panelBody">
+                  <label>
+                    <span>Upload CSV (part, process, qty). Example header: <span class="mono">part,process,qty</span></span>
+                    <input id="bomFile" type="file" accept=".csv,text/csv" />
+                  </label>
+
+                  <div class="controls">
+                    <button class="btn" id="loadSample">Load sample BOM</button>
+                    <button class="btn" id="clearBOM">Clear BOM</button>
+                  </div>
+
+                  <div class="small" id="bomStatus" style="margin-top:8px;">No BOM loaded.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section id="catalog" data-reveal style="margin-top: 14px;">
+            <div class="sectionTitle">
+              <h2>Product groups (shopping cart catalog)</h2>
+              <p>Select parts by family. Prices are placeholders here—swap in your real pricing table or connect to your backend later.</p>
+            </div>
+
+            <div class="catalog" id="catalogRoot"></div>
+          </section>
+
+          <section id="export" data-reveal style="margin-top: 14px;">
+            <div class="panel">
+              <div class="panelHead">
+                <strong>EXPORT</strong>
+                <div class="hint">shareable summary</div>
+              </div>
+              <div class="panelBody">
+                <div class="controls">
+                  <button class="btn primary" id="copySummary">Copy quote summary</button>
+                  <button class="btn" id="downloadJson">Download JSON</button>
+                </div>
+                <div class="note">
+                  This is a <b>self-quote tool draft</b>. In production you’ll likely add customer login, NDA gating, regional pricing, exchange rates, and approval workflow.
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="panel cart" aria-label="Cart" data-reveal>
+          <div class="panelHead">
+            <strong>CART</strong>
+            <div class="hint"><span id="cartCount">0</span> items</div>
+          </div>
+          <div class="panelBody">
+            <div class="cartList" id="cartList"></div>
+            <div class="total" id="totals">
+              <div class="line"><span>Subtotal</span><span class="mono" id="subtotal">$0</span></div>
+              <div class="line"><span>Program mgmt (PT builds)</span><span class="mono" id="pmFee">$0</span></div>
+              <div class="line grand"><span>Total</span><span class="mono" id="grand">$0</span></div>
+            </div>
+            <div class="note" id="pricingNote">
+              Program management fee is a placeholder (% of subtotal). Tier‑1 customers typically engage us for the <b>project orchestration</b> as much as the parts.
+            </div>
+            <div class="controls" style="margin-top: 12px;">
+              <button class="btn danger" id="clearCart">Clear cart</button>
+              <button class="btn primary" id="demoTier1">Tier‑1 PT build bundle</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        <div class="foot wrap">
+          <div>
+            <div style="font-weight:760; color:rgba(255,255,255,.84);">RP Group</div>
+            <div style="margin-top:4px; font-size: 12px;">Draft web app: PT quoting + clickable car selector</div>
+          </div>
+          <div style="text-align:right; font-size: 12px;">
+            <div class="mono">PT_QUOTE_TOOL</div>
+            <div style="margin-top:4px; color: rgba(255,255,255,.50);">© <span id="y"></span> RP Group (draft)</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // ---------- Catalog + pricing (PLACEHOLDER) ----------
+    // Replace these values with your real price table.
+    // Each part has per-process pricing. You can also add tooling as separate line-items.
+    const PRICE_MODES = {
+      SLA: { label: 'SLA prototype', key: 'sla' },
+      SOFT_TOOL: { label: 'Soft / prototype injection mould', key: 'softTool' },
+      MOULDED: { label: 'Injection moulded parts', key: 'moulded' },
+    };
+
+    const CATALOG = [
+      {
+        group: 'Interiors',
+        families: [
+          { family: 'Door', items: [
+            { sku: 'DOOR-TRIM', name: 'Door trim panel (LH/RH)', unit: 'ea', prices: { sla: 480, softTool: 12800, moulded: 68 } },
+            { sku: 'ARMREST', name: 'Armrest / insert', unit: 'ea', prices: { sla: 220, softTool: 6400, moulded: 24 } },
+          ]},
+          { family: 'Instrument Panel', items: [
+            { sku: 'IP-ASSY', name: 'Instrument panel assembly', unit: 'ea', prices: { sla: 950, softTool: 18500, moulded: 120 } },
+            { sku: 'IP-TRIM', name: 'IP decorative trim', unit: 'ea', prices: { sla: 260, softTool: 7200, moulded: 18 } },
+          ]},
+          { family: 'Center Console', items: [
+            { sku: 'CC-ASSY', name: 'Center console assembly', unit: 'ea', prices: { sla: 720, softTool: 15600, moulded: 92 } },
+            { sku: 'CUPHOLDER', name: 'Cupholder / small trim', unit: 'ea', prices: { sla: 110, softTool: 3600, moulded: 9 } },
+          ]},
+        ]
+      },
+      {
+        group: 'Exteriors',
+        families: [
+          { family: 'Bumpers', items: [
+            { sku: 'BUMPER-F', name: 'Front bumper', unit: 'ea', prices: { sla: 680, softTool: 16200, moulded: 98 } },
+            { sku: 'BUMPER-R', name: 'Rear bumper', unit: 'ea', prices: { sla: 680, softTool: 16200, moulded: 98 } },
+          ]},
+          { family: 'Trim / Garnish', items: [
+            { sku: 'GARNISH', name: 'Exterior garnish / applique', unit: 'ea', prices: { sla: 140, softTool: 5200, moulded: 12 } },
+            { sku: 'GRILLE', name: 'Grille / bezel', unit: 'ea', prices: { sla: 260, softTool: 8400, moulded: 22 } },
+          ]},
+        ]
+      }
+    ];
+
+    // ---------- State ----------
+    const state = {
+      mode: 'SLA',
+      cart: [], // {sku,name,unit,group,family,processKey,unitPrice,qty}
+      lastHotspot: null,
+      pmFeeRate: 0.12, // placeholder: 12% program mgmt for PT builds
+    };
+
+    const $ = (q)=>document.querySelector(q);
+    const $$ = (q)=>Array.from(document.querySelectorAll(q));
+
+    function money(n){
+      if(!Number.isFinite(n)) return '$0';
+      return '$' + n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    }
+
+    function currentProcessKey(){
+      return PRICE_MODES[state.mode].key;
+    }
+
+    function findItemBySku(sku){
+      for(const g of CATALOG){
+        for(const fam of g.families){
+          for(const it of fam.items){
+            if(it.sku === sku) return { group: g.group, family: fam.family, item: it };
+          }
+        }
+      }
+      return null;
+    }
+
+    function addToCartBySku(sku, qty=1, processOverride=null){
+      const found = findItemBySku(sku);
+      if(!found){
+        alert('SKU not found in catalog: ' + sku);
+        return;
+      }
+      const processKey = processOverride ?? currentProcessKey();
+      const unitPrice = found.item.prices[processKey];
+      if(unitPrice == null){
+        alert('No price for this process on ' + sku);
+        return;
+      }
+
+      // merge if same sku + process
+      const existing = state.cart.find(x => x.sku === sku && x.processKey === processKey);
+      if(existing){
+        existing.qty += qty;
+      } else {
+        state.cart.push({
+          sku,
+          name: found.item.name,
+          unit: found.item.unit,
+          group: found.group,
+          family: found.family,
+          processKey,
+          unitPrice,
+          qty,
+        });
+      }
+      renderCart();
+    }
+
+    function removeCartIndex(idx){
+      state.cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function setMode(mode){
+      state.mode = mode;
+      $('#hudMode').textContent = PRICE_MODES[mode].label;
+      // update catalog display + update cart unit prices to new mode if user wants strict mode.
+      // For now: keep cart item process locked to what it was when added (more realistic).
+      renderCatalog();
+    }
+
+    function renderCatalog(){
+      const root = $('#catalogRoot');
+      root.innerHTML = '';
+
+      const activeKey = currentProcessKey();
+
+      for(const group of CATALOG){
+        const groupEl = document.createElement('div');
+        groupEl.className = 'group';
+
+        const head = document.createElement('div');
+        head.className = 'groupHead';
+        head.innerHTML = `<b>${group.group}</b><span>prices shown: ${PRICE_MODES[state.mode].label}</span>`;
+
+        const rowsWrap = document.createElement('div');
+        rowsWrap.className = 'rows';
+
+        for(const fam of group.families){
+          for(const it of fam.items){
+            const priceSLA = it.prices.sla;
+            const priceSoft = it.prices.softTool;
+            const priceMoulded = it.prices.moulded;
+            const activePrice = it.prices[activeKey];
+
+            const row = document.createElement('div');
+            row.className = 'row';
+            row.innerHTML = `
+              <div>
+                <div class="name">${it.name}</div>
+                <div class="sub">${group.group} · ${fam.family} · <span class="mono">${it.sku}</span></div>
+              </div>
+              <div class="price hideSm">SLA: ${money(priceSLA)}</div>
+              <div class="price hideMd">Soft tool: ${money(priceSoft)}</div>
+              <div class="price">${money(activePrice)}</div>
+              <div class="add">
+                <button class="btn primary" data-add="${it.sku}">Add</button>
+              </div>
+            `;
+            rowsWrap.appendChild(row);
+          }
+        }
+
+        groupEl.appendChild(head);
+        groupEl.appendChild(rowsWrap);
+        root.appendChild(groupEl);
+      }
+
+      // wire add
+      $$('[data-add]').forEach(btn => {
+        btn.onclick = ()=> addToCartBySku(btn.getAttribute('data-add'), 1);
+      });
+    }
+
+    function renderCart(){
+      const list = $('#cartList');
+      list.innerHTML = '';
+
+      $('#cartCount').textContent = String(state.cart.length);
+
+      let subtotal = 0;
+      state.cart.forEach((x, idx) => {
+        const line = x.unitPrice * x.qty;
+        subtotal += line;
+
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = `
+          <div class="itemTop">
+            <div>
+              <b>${x.name}</b><div><small>${x.group} · ${x.family} · ${x.sku}</small></div>
+            </div>
+            <div class="mono">${money(line)}</div>
+          </div>
+          <div class="itemMeta">
+            <span class="tag">process:${x.processKey}</span>
+            <span class="tag">unit:${money(x.unitPrice)}/${x.unit}</span>
+          </div>
+          <div class="qtyRow">
+            <span class="small">qty</span>
+            <input type="number" min="1" value="${x.qty}" data-qty="${idx}" />
+            <button class="btn" data-remove="${idx}">Remove</button>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+
+      // wire qty changes
+      $$('[data-qty]').forEach(inp => {
+        inp.oninput = () => {
+          const idx = Number(inp.getAttribute('data-qty'));
+          const v = Math.max(1, parseInt(inp.value || '1', 10));
+          state.cart[idx].qty = v;
+          renderCart();
+        };
+      });
+
+      // wire remove
+      $$('[data-remove]').forEach(btn => {
+        btn.onclick = ()=> removeCartIndex(Number(btn.getAttribute('data-remove')));
+      });
+
+      const pmFee = Math.round(subtotal * state.pmFeeRate);
+      const grand = subtotal + pmFee;
+
+      $('#subtotal').textContent = money(subtotal);
+      $('#pmFee').textContent = money(pmFee);
+      $('#grand').textContent = money(grand);
+    }
+
+    // ---------- Hotspots ----------
+    function wireCarHotspots(){
+      $$('.hotspot').forEach(h => {
+        const part = h.getAttribute('data-part');
+        const sku = h.getAttribute('data-sku');
+
+        h.addEventListener('mouseenter', ()=>{
+          $('#hudHotspot').textContent = part;
+        });
+        h.addEventListener('mouseleave', ()=>{
+          $('#hudHotspot').textContent = state.lastHotspot ? state.lastHotspot : '—';
+        });
+
+        h.addEventListener('click', ()=>{
+          state.lastHotspot = part;
+          $('#hudHotspot').textContent = part;
+          addToCartBySku(sku, 1);
+        });
+      });
+    }
+
+    // ---------- BOM Upload ----------
+    function parseCSV(text){
+      // Minimal CSV parser: handles commas, trims. Assumes no quoted commas.
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if(lines.length === 0) return [];
+
+      const header = lines[0].split(',').map(s => s.trim().toLowerCase());
+      const idx = {
+        part: header.indexOf('part'),
+        sku: header.indexOf('sku'),
+        process: header.indexOf('process'),
+        qty: header.indexOf('qty'),
+      };
+
+      const out = [];
+      for(let i=1;i<lines.length;i++){
+        const cols = lines[i].split(',').map(s => s.trim());
+        const part = idx.part >= 0 ? cols[idx.part] : '';
+        const sku = idx.sku >= 0 ? cols[idx.sku] : '';
+        const process = idx.process >= 0 ? cols[idx.process] : '';
+        const qty = idx.qty >= 0 ? parseInt(cols[idx.qty] || '1', 10) : 1;
+        out.push({ part, sku, process, qty: Number.isFinite(qty) && qty>0 ? qty : 1 });
+      }
+      return out;
+    }
+
+    function normalizeProcess(p){
+      const s = String(p || '').trim().toLowerCase();
+      if(!s) return null;
+      if(s.includes('sla')) return 'sla';
+      if(s.includes('soft')) return 'softTool';
+      if(s.includes('proto')) return 'softTool';
+      if(s.includes('mould')) return 'moulded';
+      if(s.includes('mold')) return 'moulded';
+      if(s.includes('inj')) return 'moulded';
+      return null;
+    }
+
+    function matchSkuOrName(row){
+      if(row.sku){
+        const found = findItemBySku(row.sku);
+        if(found) return { sku: row.sku, processKey: normalizeProcess(row.process) };
+      }
+
+      // naive name match: search item name contains
+      const needle = String(row.part || '').toLowerCase();
+      if(!needle) return null;
+
+      for(const g of CATALOG){
+        for(const fam of g.families){
+          for(const it of fam.items){
+            if(it.name.toLowerCase().includes(needle)){
+              return { sku: it.sku, processKey: normalizeProcess(row.process) };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function loadBOMRows(rows){
+      let added = 0;
+      let missed = 0;
+      for(const r of rows){
+        const m = matchSkuOrName(r);
+        if(!m){ missed++; continue; }
+        const processKey = m.processKey ?? currentProcessKey();
+        addToCartBySku(m.sku, r.qty, processKey);
+        added++;
+      }
+      $('#bomStatus').textContent = `Loaded BOM: ${rows.length} lines. Added: ${added}. Unmatched: ${missed}.`;
+    }
+
+    // ---------- Export ----------
+    function buildSummary(){
+      const subtotal = state.cart.reduce((s,x)=>s + x.unitPrice*x.qty, 0);
+      const pm = Math.round(subtotal * state.pmFeeRate);
+      const grand = subtotal + pm;
+
+      const lines = [];
+      lines.push('RP Group — PT Quote Summary (draft)');
+      lines.push('---');
+      for(const x of state.cart){
+        lines.push(`${x.qty}x ${x.name} [${x.sku}] process=${x.processKey} unit=${x.unitPrice} line=${x.unitPrice*x.qty}`);
+      }
+      lines.push('---');
+      lines.push(`Subtotal: ${subtotal}`);
+      lines.push(`Program mgmt fee (${Math.round(state.pmFeeRate*100)}%): ${pm}`);
+      lines.push(`Total: ${grand}`);
+      return lines.join('\n');
+    }
+
+    // ---------- Init ----------
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // reveal
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.12 });
+    els.forEach(el=>io.observe(el));
+
+    renderCatalog();
+    renderCart();
+    wireCarHotspots();
+
+    // mode buttons
+    $$('[data-mode]').forEach(b => {
+      b.onclick = () => setMode(b.getAttribute('data-mode'));
+    });
+    setMode('SLA');
+
+    // clear cart
+    $('#clearCart').onclick = ()=>{ state.cart = []; renderCart(); };
+
+    // demo bundle
+    $('#demoTier1').onclick = ()=>{
+      // a plausible Tier‑1 PT bundle: mix of interiors + exteriors
+      addToCartBySku('IP-ASSY', 4, 'sla');
+      addToCartBySku('CC-ASSY', 4, 'sla');
+      addToCartBySku('DOOR-TRIM', 8, 'sla');
+      addToCartBySku('BUMPER-F', 2, 'sla');
+      addToCartBySku('GARNISH', 10, 'sla');
+    };
+
+    // BOM upload
+    $('#bomFile').addEventListener('change', async (e)=>{
+      const f = e.target.files?.[0];
+      if(!f) return;
+      const text = await f.text();
+      const rows = parseCSV(text);
+      loadBOMRows(rows);
+    });
+
+    $('#loadSample').onclick = ()=>{
+      const sample = [
+        'part,process,qty',
+        'Instrument panel assembly,SLA,3',
+        'Door trim panel,soft tool,2',
+        'Front bumper,moulded,20'
+      ].join('\n');
+      loadBOMRows(parseCSV(sample));
+    };
+
+    $('#clearBOM').onclick = ()=>{
+      $('#bomFile').value = '';
+      $('#bomStatus').textContent = 'No BOM loaded.';
+    };
+
+    // export
+    $('#copySummary').onclick = async ()=>{
+      const s = buildSummary();
+      try{
+        await navigator.clipboard.writeText(s);
+        alert('Copied.');
+      }catch(err){
+        alert('Clipboard blocked by browser.');
+      }
+    };
+
+    $('#downloadJson').onclick = ()=>{
+      const payload = {
+        mode: state.mode,
+        pmFeeRate: state.pmFeeRate,
+        cart: state.cart,
+        totals: {
+          subtotal: state.cart.reduce((s,x)=>s + x.unitPrice*x.qty, 0),
+        }
+      };
+      payload.totals.pmFee = Math.round(payload.totals.subtotal * state.pmFeeRate);
+      payload.totals.grand = payload.totals.subtotal + payload.totals.pmFee;
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rp-pt-quote.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    };
+  </script>
+</body>
+</html>
